@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidrostática I — Aula Completa | Stevin · Pascal · Gases Perfeitos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1f2e; --ink-soft:#243447;
+    --cream:#fbf7ef; --cream-2:#f3ecdc; --paper:#ffffff;
+    --rule:#d8cdb4;
+    --gold:#b08300; --gold-soft:#d4a93b;
+    --burgundy:#7a1f1f; --teal:#0f5f63; --green:#1e6a3d;
+    --highlight:#ffe9a8;
+    --shadow:0 1px 0 rgba(15,31,46,.04),0 8px 24px -8px rgba(15,31,46,.10);
+    --shadow-lg:0 30px 60px -20px rgba(15,31,46,.20);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Manrope',-apple-system,system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(at 20% 0%,rgba(176,131,0,.05) 0,transparent 40%),radial-gradient(at 80% 50%,rgba(122,31,31,.04) 0,transparent 40%);}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+  h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:700;font-variation-settings:"opsz" 144}
+  h2{font-size:clamp(1.8rem,3.5vw,2.8rem);margin:3.5rem 0 1.2rem;font-variation-settings:"opsz" 96}
+  h3{font-size:clamp(1.3rem,2.2vw,1.7rem);margin:2.2rem 0 .8rem;color:var(--ink-soft)}
+  h4{font-size:1.15rem;margin:1.5rem 0 .5rem;font-weight:600;color:var(--burgundy)}
+  p{margin:.9rem 0}
+  strong{font-weight:700;color:var(--ink)}
+  em{font-style:italic;color:var(--burgundy)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 1.5rem}
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(251,247,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+  .topbar-inner{max-width:1100px;margin:0 auto;padding:.9rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:.55rem}
+  .brand::before{content:"";width:10px;height:10px;background:var(--burgundy);border-radius:50%;box-shadow:0 0 0 3px var(--cream-2)}
+  .nav{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.86rem;font-weight:500}
+  .nav a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;transition:.2s}
+  .nav a:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+  .hero{padding:6rem 0 5rem;border-bottom:1px solid var(--rule);background:linear-gradient(180deg,transparent 60%,rgba(176,131,0,.06)),radial-gradient(ellipse at top right,rgba(122,31,31,.07),transparent 60%)}
+  .eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:500;display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem}
+  .eyebrow::before,.eyebrow::after{content:"";flex:0 0 30px;height:1px;background:var(--gold-soft)}
+  .eyebrow::after{flex:1}
+  .hero h1{margin-bottom:1.4rem}
+  .hero h1 .accent{font-style:italic;color:var(--burgundy);font-weight:500}
+  .lede{font-size:1.2rem;color:var(--ink-soft);max-width:680px;font-weight:400}
+  .meta-row{margin-top:2.5rem;display:flex;gap:2rem;flex-wrap:wrap;padding-top:1.5rem;border-top:1px solid var(--rule);font-size:.88rem;color:var(--ink-soft)}
+  .meta-row > div{display:flex;flex-direction:column;gap:.15rem}
+  .meta-row .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .toc{background:var(--paper);border:1px solid var(--rule);padding:2rem 2.2rem;margin:3rem auto;box-shadow:var(--shadow);border-radius:2px;position:relative}
+  .toc::before{content:"";position:absolute;top:0;left:2rem;width:60px;height:3px;background:var(--burgundy)}
+  .toc h3{margin:0 0 1rem;color:var(--ink)}
+  .toc ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 2rem}
+  .toc li{counter-increment:t;padding:.3rem 0;display:flex;gap:.7rem;align-items:baseline;font-size:.93rem}
+  .toc li::before{content:counter(t,decimal-leading-zero);font-family:var(--mono);font-size:.72rem;color:var(--gold);font-weight:600;min-width:24px}
+  .toc a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted transparent}
+  .toc a:hover{color:var(--burgundy);border-bottom-color:var(--burgundy)}
+  @media(max-width:680px){.toc ol{grid-template-columns:1fr}}
+  section{padding:2rem 0}
+  .section-marker{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem;display:block}
+  .box{background:var(--paper);border:1px solid var(--rule);padding:1.5rem 1.8rem;margin:1.5rem 0;border-radius:2px;box-shadow:var(--shadow)}
+  .box.lead{border-left:4px solid var(--burgundy);background:linear-gradient(90deg,rgba(122,31,31,.04),var(--paper) 30%)}
+  .box.formula{border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(176,131,0,.06),var(--paper) 30%)}
+  .box.tip{border-left:4px solid var(--teal);background:linear-gradient(90deg,rgba(15,95,99,.06),var(--paper) 30%)}
+  .box.warn{border-left:4px solid #c25e1e;background:linear-gradient(90deg,rgba(194,94,30,.06),var(--paper) 30%)}
+  .box.success{border-left:4px solid var(--green);background:linear-gradient(90deg,rgba(30,106,61,.06),var(--paper) 30%)}
+  .box-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;margin-bottom:.5rem;display:block}
+  .box.lead .box-label{color:var(--burgundy)}
+  .box.formula .box-label{color:var(--gold)}
+  .box.tip .box-label{color:var(--teal)}
+  .box.warn .box-label{color:#c25e1e}
+  .box.success .box-label{color:var(--green)}
+  .formula-display{font-family:var(--mono);font-size:1.05rem;text-align:center;padding:1.2rem 1rem;margin:1.5rem 0;background:var(--cream-2);border:1px dashed var(--rule);border-radius:2px;color:var(--ink);letter-spacing:.02em;line-height:1.5}
+  .formula-display b{color:var(--burgundy)}
+  .formula-display .lbl{display:block;font-family:var(--sans);font-size:.75rem;color:var(--ink-soft);margin-top:.5rem;font-style:italic;letter-spacing:0}
+  code,.code{font-family:var(--mono);background:var(--cream-2);padding:.1em .35em;border-radius:2px;font-size:.92em;color:var(--burgundy)}
+  .ex{background:var(--paper);border:1px solid var(--rule);padding:1.8rem 2rem;margin:2.5rem 0;box-shadow:var(--shadow);border-radius:2px;position:relative;overflow:hidden}
+  .ex::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--gold),var(--burgundy))}
+  .ex-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px solid var(--rule);padding-bottom:.8rem;margin-bottom:1.2rem;flex-wrap:wrap}
+  .ex-num{font-family:var(--serif);font-size:1.6rem;font-weight:700;font-style:italic;color:var(--burgundy)}
+  .ex-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:.25rem .6rem;border:1px solid var(--gold-soft);border-radius:2px}
+  .ex h4{margin-top:1.2rem;color:var(--ink);font-family:var(--sans);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+  .ex h4:first-of-type{margin-top:0}
+  .ex-answer{background:var(--cream-2);padding:.9rem 1.2rem;border-left:3px solid var(--green);margin-top:1.2rem;font-weight:600;border-radius:2px}
+  .ex-answer::before{content:"Resposta · ";font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:700}
+  table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:var(--paper);box-shadow:var(--shadow);border-radius:2px;overflow:hidden;font-size:.95rem}
+  th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--rule)}
+  th{background:var(--ink);color:var(--cream);font-family:var(--mono);font-weight:500;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  tr:nth-child(even) td{background:var(--cream)}
+  .ascii{font-family:var(--mono);font-size:.85rem;line-height:1.4;background:var(--ink);color:var(--cream);padding:1.5rem;border-radius:2px;overflow-x:auto;margin:1.5rem 0;white-space:pre;box-shadow:var(--shadow)}
+  ul,ol{margin:1rem 0 1rem 1.6rem}
+  li{margin:.35rem 0}
+  ul li::marker{color:var(--gold)}
+  ol li::marker{color:var(--burgundy);font-weight:600}
+  .hl{background:linear-gradient(180deg,transparent 60%,var(--highlight) 60%);padding:0 .15em}
+  .videos{display:grid;grid-template-columns:1fr;gap:1rem;margin:2rem 0}
+  .video-card{display:flex;align-items:center;gap:1.2rem;background:var(--paper);border:1px solid var(--rule);padding:1.2rem 1.5rem;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:.3s;border-radius:2px}
+  .video-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--burgundy)}
+  .video-icon{flex:0 0 56px;height:56px;background:linear-gradient(135deg,#c4302b,#8b1f1c);border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 12px rgba(196,48,43,.3)}
+  .video-icon svg{width:22px;height:22px;fill:white;margin-left:3px}
+  .video-info{flex:1;min-width:0}
+  .video-title{font-weight:600;font-size:1.05rem;line-height:1.3;margin-bottom:.2rem;font-family:var(--serif)}
+  .video-channel{font-size:.85rem;color:var(--ink-soft);font-family:var(--mono);letter-spacing:.05em}
+  .video-arrow{flex:0 0 auto;font-size:1.4rem;color:var(--gold);transition:.3s}
+  .video-card:hover .video-arrow{transform:translateX(4px);color:var(--burgundy)}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:1.5rem 0}
+  @media(max-width:680px){.grid-2{grid-template-columns:1fr}}
+  .divider{text-align:center;margin:4rem 0 2rem;font-family:var(--mono);font-size:.75rem;letter-spacing:.3em;color:var(--gold)}
+  .divider::before,.divider::after{content:"";display:inline-block;width:60px;height:1px;background:var(--gold-soft);vertical-align:middle;margin:0 1rem}
+  .part{background:var(--ink);color:var(--cream);margin:5rem 0 0;padding:4rem 0;position:relative;overflow:hidden}
+  .part::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--burgundy),var(--teal))}
+  .part .wrap{position:relative;z-index:2}
+  .part-num{font-family:var(--mono);font-size:.85rem;letter-spacing:.25em;color:var(--gold-soft);text-transform:uppercase;font-weight:500;margin-bottom:1rem;display:block}
+  .part h2{color:var(--cream);margin:0 0 1rem;font-size:clamp(2rem,4vw,3.4rem)}
+  .part h2 .italic{font-style:italic;color:var(--gold-soft);font-weight:400}
+  .part p{color:rgba(251,247,239,.75);font-size:1.1rem;max-width:640px}
+  footer{background:var(--ink);color:rgba(251,247,239,.7);padding:3rem 0;margin-top:5rem;font-size:.9rem}
+  footer .wrap{text-align:center}
+  footer strong{color:var(--cream)}
+  dl.vars{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1.2rem;margin:1rem 0;font-size:.95rem}
+  dl.vars dt{font-family:var(--mono);font-weight:700;color:var(--burgundy);white-space:nowrap}
+  dl.vars dd{color:var(--ink-soft)}
+  blockquote{font-family:var(--serif);font-size:1.3rem;font-style:italic;line-height:1.4;color:var(--ink);padding:1rem 0 1rem 2rem;margin:2rem 0;border-left:3px solid var(--gold);position:relative}
+  blockquote::before{content:"\201C";position:absolute;left:-.4rem;top:-1.2rem;font-size:5rem;color:var(--gold-soft);font-family:var(--serif);line-height:1}
+  .diagram{background:var(--paper);border:1px solid var(--rule);padding:1.5rem;margin:1.5rem 0;border-radius:2px;box-shadow:var(--shadow);text-align:center}
+  .diagram svg{max-width:100%;height:auto}
+  .diagram-cap{font-size:.85rem;color:var(--ink-soft);font-style:italic;margin-top:.6rem}
+  @media(max-width:680px){body{font-size:16px}.wrap{padding:0 1.2rem}.ex,.box,.toc{padding:1.3rem 1.4rem}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Hidrostática I</div>
+    <nav class="nav">
+      <a href="#parte1">Stevin</a>
+      <a href="#parte2">Pascal</a>
+      <a href="#parte3">Gases</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#revisao">Revisão</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Física · 2º ano EM · Material para vestibular</div>
+    <h1>Hidrostática <span class="accent">essencial</span><br>— do zero ao avançado.</h1>
+    <p class="lede">Uma aula completa que reconstrói passo a passo os três pilares cobrados em vestibulares de elite: <strong>Lei de Stevin</strong>, <strong>Princípio de Pascal</strong> e <strong>Gases Perfeitos</strong>. Toda a teoria, todos os 27 exercícios das listas resolvidos, pegadinhas clássicas e o que mais cai em prova.</p>
+    <div class="meta-row">
+      <div><span class="lbl">Conteúdo</span>Lista 04 · 05 · 06</div>
+      <div><span class="lbl">Exercícios</span>27 resolvidos</div>
+      <div><span class="lbl">Nível</span>Vestibular elite</div>
+      <div><span class="lbl">Professor base</span>Fábio Baldacci</div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="toc">
+    <h3>Roteiro da aula</h3>
+    <ol>
+      <li><a href="#fundamentos">Fundamentos: densidade, pressão e fluido</a></li>
+      <li><a href="#stevin">Lei de Stevin — dedução e interpretação</a></li>
+      <li><a href="#torricelli">Barômetro de Torricelli</a></li>
+      <li><a href="#manometro">Manômetro de tubo aberto</a></li>
+      <li><a href="#vasos">Vasos comunicantes e líquidos imiscíveis</a></li>
+      <li><a href="#exercicios04">Lista 04 — 14 exercícios resolvidos</a></li>
+      <li><a href="#pascal">Princípio de Pascal</a></li>
+      <li><a href="#prensa">Prensa hidráulica e vantagem mecânica</a></li>
+      <li><a href="#sifao">Sifão</a></li>
+      <li><a href="#exercicios05">Lista 05 — 6 exercícios resolvidos</a></li>
+      <li><a href="#gases">Gases perfeitos — variáveis de estado</a></li>
+      <li><a href="#transformacoes">Transformações gasosas</a></li>
+      <li><a href="#clapeyron">Equação de Clapeyron e Lei Geral</a></li>
+      <li><a href="#exercicios06">Lista 06 — 7 exercícios resolvidos</a></li>
+      <li><a href="#pegadinhas">Pegadinhas e o que mais cai em prova</a></li>
+      <li><a href="#videos">Vídeos completos no YouTube</a></li>
+      <li><a href="#revisao">Revisão final em uma página</a></li>
+    </ol>
+  </nav>
+</div>
+
+<section id="fundamentos">
+<div class="wrap">
+<span class="section-marker">Capítulo 0</span>
+<h2>Antes de tudo: o que é a hidrostática</h2>
+
+<p>A <strong>hidrostática</strong> é o ramo da Física que estuda os fluidos <em>em equilíbrio</em>. Quando uma piscina está parada, quando o sangue empurra a parede de uma artéria, quando o gás de cozinha pressiona o registro da válvula — todos são problemas de hidrostática. Não há escoamento, só pressão e equilíbrio.</p>
+
+<p>Antes de qualquer fórmula, três grandezas precisam estar muito bem firmadas: <strong>densidade</strong>, <strong>pressão</strong> e <strong>fluido</strong>.</p>
+
+<h3>Fluido</h3>
+<p>Fluido é qualquer substância capaz de <strong>escoar</strong>: líquidos e gases. Diferentemente dos sólidos, fluidos não têm forma própria — assumem a forma do recipiente. Em hidrostática, fluido em equilíbrio significa, na prática, fluido <em>parado</em>.</p>
+
+<h3>Densidade (massa específica)</h3>
+
+<div class="box formula">
+<span class="box-label">Fórmula fundamental</span>
+<div class="formula-display">μ = m / V<span class="lbl">densidade = massa dividida pelo volume</span></div>
+</div>
+
+<p>A densidade (μ, ρ ou d) mede o quanto de matéria está empacotado em cada unidade de volume. Unidades comuns:</p>
+<dl class="vars">
+  <dt>SI:</dt><dd>quilograma por metro cúbico (kg/m³)</dd>
+  <dt>CGS:</dt><dd>grama por centímetro cúbico (g/cm³)</dd>
+  <dt>Conversão:</dt><dd><strong>1 g/cm³ = 1000 kg/m³ = 10³ kg/m³</strong></dd>
+</dl>
+
+<div class="box tip">
+<span class="box-label">Memorize de cor</span>
+<ul>
+  <li><strong>Água:</strong> 1,0 g/cm³ = 1,0·10³ kg/m³</li>
+  <li><strong>Mercúrio (Hg):</strong> 13,6 g/cm³ = 13,6·10³ kg/m³</li>
+  <li><strong>Óleo:</strong> ≈ 0,80 g/cm³ (varia, mas é o valor padrão das provas)</li>
+  <li><strong>Álcool:</strong> ≈ 0,79 g/cm³</li>
+  <li><strong>Ar (CNTP):</strong> ≈ 1,3 kg/m³</li>
+</ul>
+</div>
+
+<h3>Pressão</h3>
+
+<div class="box formula">
+<span class="box-label">Definição</span>
+<div class="formula-display">p = F / A<span class="lbl">pressão = força perpendicular dividida pela área de aplicação</span></div>
+</div>
+
+<p>Pressão é uma <strong>grandeza escalar</strong> (não tem direção). O que tem direção é a força. Em um fluido, a pressão num ponto atua igualmente em todas as direções.</p>
+
+<table>
+  <thead><tr><th>Unidade</th><th>Símbolo</th><th>Equivalência</th></tr></thead>
+  <tbody>
+    <tr><td>Pascal (SI)</td><td>Pa</td><td>1 Pa = 1 N/m²</td></tr>
+    <tr><td>Atmosfera</td><td>atm</td><td><strong>1 atm ≈ 1,0·10⁵ Pa</strong></td></tr>
+    <tr><td>Centímetros de Hg</td><td>cmHg</td><td>1 atm = 76 cmHg = 760 mmHg</td></tr>
+    <tr><td>Torr</td><td>torr</td><td>1 torr = 1 mmHg</td></tr>
+    <tr><td>Bar</td><td>bar</td><td>1 bar = 10⁵ Pa ≈ 1 atm</td></tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+<span class="box-label">Atenção</span>
+<p>"76 cmHg" e "1 atm" só são equivalentes porque a coluna de mercúrio que a atmosfera ao nível do mar sustenta tem, em média, 76 cm. Em São Paulo, ela é de cerca de 70 cmHg.</p>
+</div>
+
+</div>
+</section>
+
+<div class="part" id="parte1">
+<div class="wrap">
+<span class="part-num">Parte 01 · Lista 04</span>
+<h2>Lei de <span class="italic">Stevin</span></h2>
+<p>A equação fundamental da hidrostática. Quase tudo nesta parte do conteúdo é uma consequência direta dela.</p>
+</div>
+</div>
+
+<section id="stevin">
+<div class="wrap">
+<span class="section-marker">Capítulo 1 · Teoria</span>
+<h2>A Lei de Stevin</h2>
+
+<p>Imagine uma piscina. Você mergulha 1 metro: sente uma certa pressão nos ouvidos. Mergulha 5 metros: a pressão é muito maior. Stevin descobriu, no século XVI, <strong>como</strong> a pressão aumenta com a profundidade.</p>
+
+<blockquote>A diferença de pressão entre dois pontos de um líquido em equilíbrio depende apenas da densidade do líquido, da gravidade e da diferença de altura entre os pontos.</blockquote>
+
+<div class="box formula">
+<span class="box-label">Lei de Stevin · forma essencial</span>
+<div class="formula-display">p<sub>B</sub> − p<sub>A</sub> = μ · g · h<span class="lbl">diferença de pressão = densidade × gravidade × diferença de altura</span></div>
+</div>
+
+<dl class="vars">
+  <dt>p<sub>A</sub>, p<sub>B</sub></dt><dd>pressões nos pontos A e B (A acima, B abaixo)</dd>
+  <dt>μ</dt><dd>densidade do fluido (kg/m³)</dd>
+  <dt>g</dt><dd>aceleração da gravidade (≈ 10 m/s²)</dd>
+  <dt>h</dt><dd>diferença de altura entre A e B (m)</dd>
+</dl>
+
+<h3>De onde sai a fórmula</h3>
+
+<p>Imagine uma coluna cilíndrica de líquido, área <code>A</code>, do ponto A (topo) até o ponto B (base), separados por altura <code>h</code>. A coluna está em equilíbrio. O que segura ela é a diferença de pressão entre base (empurra para cima) e topo (empurra para baixo) — essa diferença equilibra o peso da coluna.</p>
+
+<div class="ascii">   ┌──────────┐  ← topo: pressão p_A (atua para baixo)
+   │          │
+   │  líquido │  ↕ altura h
+   │   (μ)    │
+   │          │
+   └──────────┘  ← base: pressão p_B (atua para cima)
+        ↓ peso da coluna = μ · A · h · g
+
+ Equilíbrio:  p_B · A  =  p_A · A  +  μ · A · h · g
+              p_B  =  p_A + μ · g · h</div>
+
+<p>Cancelando a área, sobra <code>p<sub>B</sub> = p<sub>A</sub> + μ·g·h</code>. <strong>O resultado independe da área e da forma</strong> — é a base do <em>paradoxo hidrostático</em>.</p>
+
+<h3>Consequências imediatas (super cobradas)</h3>
+
+<div class="grid-2">
+  <div class="box">
+    <span class="box-label" style="color:var(--burgundy)">Mesmo nível, mesma pressão</span>
+    <p>Em um mesmo líquido em equilíbrio, <strong>pontos na mesma altura têm a mesma pressão</strong>, qualquer que seja a forma do recipiente. É o princípio dos vasos comunicantes.</p>
+  </div>
+  <div class="box">
+    <span class="box-label" style="color:var(--burgundy)">A pressão não depende do volume total</span>
+    <p>Um lago raso gigantesco e um tubo fininho cheio até a mesma altura têm a mesma pressão no fundo. Só a <em>altura da coluna</em> importa.</p>
+  </div>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha clássica</span>
+<p>A Lei de Stevin <strong>só vale para líquidos homogêneos e incompressíveis</strong>. Para gases em escalas grandes, a densidade varia com a pressão, então a fórmula simples não vale. Em provas, isso significa que a Lei de Stevin é usada para líquidos.</p>
+</div>
+
+<h3>Pressão absoluta vs pressão hidrostática</h3>
+
+<table>
+  <thead><tr><th>Nome</th><th>Fórmula</th><th>Significado</th></tr></thead>
+  <tbody>
+    <tr><td>Pressão absoluta</td><td>p = p<sub>atm</sub> + μgh</td><td>Pressão total naquele ponto, incluindo a atmosfera.</td></tr>
+    <tr><td>Pressão hidrostática</td><td>p<sub>hid</sub> = μgh</td><td>Apenas o que a coluna líquida acrescenta.</td></tr>
+  </tbody>
+</table>
+
+<p>Quando o enunciado pede "a pressão" sem mais detalhes, pede a <strong>absoluta</strong>. Quando pede "a pressão exercida pelo líquido", em geral é <strong>μgh</strong>.</p>
+
+</div>
+</section>
+
+<section id="torricelli">
+<div class="wrap">
+<span class="section-marker">Capítulo 2</span>
+<h2>Barômetro de Torricelli</h2>
+
+<p><strong>Barômetro</strong> é qualquer aparelho que mede a pressão atmosférica. O mais clássico (e cobrado em prova) é o de Torricelli.</p>
+
+<h3>Como funciona</h3>
+<ol>
+  <li>Pega-se um tubo de vidro de cerca de 1 m, fechado em uma extremidade.</li>
+  <li>Enche-se com mercúrio.</li>
+  <li>Tapa-se a extremidade aberta com o dedo e mergulha-se em uma cuba com mercúrio, de boca para baixo.</li>
+  <li>Retira-se o dedo. O mercúrio desce até estabilizar em uma altura <strong>H</strong> acima do mercúrio da cuba.</li>
+</ol>
+
+<div class="ascii">        ┌─┐
+        │ │ ← vácuo (vapor de Hg desprezível)
+        │ │
+        │H│  ← altura da coluna estável
+        │ │
+   ═════╧═╧═════
+   ▒▒▒▒▒▒▒▒▒▒▒▒▒    ← mercúrio na cuba
+   ▒▒A▒▒▒▒B▒▒▒▒▒    A está fora do tubo, B dentro</div>
+
+<p>Acima da coluna sobra apenas vapor de Hg (pressão desprezada). É o <strong>vácuo torriceliano</strong>. Os pontos A e B, no mesmo líquido e na mesma altura, têm a mesma pressão:</p>
+
+<div class="formula-display">p<sub>A</sub> = p<sub>B</sub><br>p<sub>atm</sub> = 0 + μ<sub>Hg</sub> · g · H</div>
+
+<div class="box formula">
+<span class="box-label">Barômetro de Torricelli</span>
+<div class="formula-display">p<sub>atm</sub> = μ<sub>Hg</sub> · g · H</div>
+</div>
+
+<h3>Valores famosos</h3>
+<ul>
+  <li><strong>Nível do mar</strong> (Santos): H = 76 cm → p<sub>atm</sub> ≈ 1,01·10⁵ Pa = 1 atm</li>
+  <li><strong>São Paulo</strong> (≈ 760 m): H ≈ 70 cm → p<sub>atm</sub> ≈ 0,93·10⁵ Pa</li>
+  <li><strong>Topo do Everest</strong>: H ≈ 25 cm → p<sub>atm</sub> ≈ 0,33·10⁵ Pa</li>
+</ul>
+
+<p>Conta-modelo (São Paulo): 13,6·10³ × 9,8 × 0,70 ≈ 0,93·10⁵ Pa.</p>
+
+</div>
+</section>
+
+<section id="manometro">
+<div class="wrap">
+<span class="section-marker">Capítulo 3</span>
+<h2>Manômetro de tubo aberto</h2>
+
+<p>Mede a pressão de um fluido qualquer, normalmente um gás. Tubo em U, uma das pontas conectada ao gás, a outra aberta ao ambiente.</p>
+
+<div class="box formula">
+<span class="box-label">Pressão do gás · manômetro</span>
+<div class="formula-display">p<sub>gás</sub> = p<sub>atm</sub> + μ · g · h<br>(se o nível do lado aberto estiver <em>acima</em>)<br><br>
+p<sub>gás</sub> = p<sub>atm</sub> − μ · g · h<br>(se o nível do lado aberto estiver <em>abaixo</em>)</div>
+</div>
+
+<div class="box tip">
+<span class="box-label">Regra prática infalível</span>
+<p>Lado <em>aberto</em> mais alto → gás empurrou o líquido para cima → <strong>p<sub>gás</sub> &gt; p<sub>atm</sub></strong>. Lado aberto mais baixo → a atmosfera empurra o líquido para cima → <strong>p<sub>gás</sub> &lt; p<sub>atm</sub></strong>.</p>
+</div>
+
+<p>Em coluna líquida: H<sub>gás</sub> = H<sub>atm</sub> + h.</p>
+
+</div>
+</section>
+
+<section id="vasos">
+<div class="wrap">
+<span class="section-marker">Capítulo 4</span>
+<h2>Vasos comunicantes e líquidos imiscíveis</h2>
+
+<p>Recipientes formados por vários ramos que se comunicam entre si formam um <strong>sistema de vasos comunicantes</strong>. Toda piscina conectada por mangueira, todo cano em U, todo manômetro.</p>
+
+<h3>Caso 1 · um único líquido</h3>
+<ul>
+  <li>A superfície livre atinge a <em>mesma altura</em> em qualquer ramo, qualquer que seja o formato ou diâmetro do tubo.</li>
+  <li>Em todos os pontos à mesma altura, a <strong>pressão é a mesma</strong>.</li>
+</ul>
+
+<h3>Caso 2 · dois líquidos imiscíveis</h3>
+
+<div class="ascii">   ┌──┐                ┌──┐
+   │  │ ← líquido B    │  │
+   │  │   (menos       │  │ ← líquido B
+   │  │    denso)      │hA│
+   │hB│                │  │
+   ├──┤────────────────┤──┤ ← interface
+   │      líquido A           │  ← mais denso, embaixo
+   └──────────────────────────┘</div>
+
+<p>No nível da <strong>superfície de separação</strong>, as pressões nos dois ramos são iguais:</p>
+
+<div class="formula-display">p<sub>atm</sub> + μ<sub>B</sub> · g · h<sub>B</sub> = p<sub>atm</sub> + μ<sub>A</sub> · g · h<sub>A</sub><br>→ μ<sub>A</sub> · h<sub>A</sub> = μ<sub>B</sub> · h<sub>B</sub></div>
+
+<div class="box formula">
+<span class="box-label">Regra de ouro · líquidos imiscíveis em tubo em U</span>
+<div class="formula-display">μ<sub>A</sub> / μ<sub>B</sub> = h<sub>B</sub> / h<sub>A</sub><span class="lbl">Alturas medidas a partir da interface são inversamente proporcionais às densidades.</span></div>
+</div>
+
+<div class="box tip">
+<span class="box-label">Truque mental</span>
+<p>O líquido mais denso forma a coluna <strong>mais baixa</strong>; o menos denso, a coluna mais alta. Faz sentido: para gerar a mesma pressão na base, o líquido leve precisa de mais altura.</p>
+</div>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="exercicios04">
+<div class="wrap">
+<span class="section-marker">Lista 04 · resolução completa</span>
+<h2>Aplicações da Lei de Stevin · 14 exercícios</h2>
+
+<p>O método para todas as questões é o mesmo: <strong>identificar dois pontos no mesmo líquido na mesma altura</strong>, <strong>escrever a Lei de Stevin entre eles</strong>, <strong>isolar a variável pedida</strong>. Vai parecer repetitivo — é proposital. Esse é o método.</p>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">01</span><span class="ex-tag">Manômetro · botijão</span></div>
+<h4>Enunciado</h4>
+<p>Botijão de gás conectado a manômetro em U com mercúrio. Pressão atmosférica local = 74 cmHg. Lado conectado ao gás: coluna de Hg em 40 cm; lado aberto: coluna em 1,85 m. Pressão do gás?</p>
+<h4>Raciocínio</h4>
+<p>185 cm é a altura do Hg no ramo aberto; 40 cm é a altura no ramo do gás. O lado aberto está <em>mais alto</em> → o gás empurrou o Hg para cima do lado aberto → <strong>p<sub>gás</sub> &gt; p<sub>atm</sub></strong>. Desnível h = 185 − 40 = 145 cm.</p>
+<h4>Solução</h4>
+<div class="formula-display">p<sub>gás</sub> = p<sub>atm</sub> + h<br>p<sub>gás</sub> = 74 + 145 = <b>219 cmHg</b></div>
+<div class="ex-answer">alternativa (c) 219 cmHg</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">02</span><span class="ex-tag">Imiscíveis · literal</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U com líquidos imiscíveis A (mais denso) e B (menos denso). Calcular Δh (diferença entre as superfícies livres) em função de h<sub>B</sub>.</p>
+<h4>Solução</h4>
+<p>Na interface, pressões iguais: μ<sub>A</sub>·h<sub>A</sub> = μ<sub>B</sub>·h<sub>B</sub> → h<sub>A</sub> = (d<sub>B</sub>/d<sub>A</sub>)·h<sub>B</sub>.</p>
+<p>Como d<sub>A</sub> &gt; d<sub>B</sub>, h<sub>A</sub> &lt; h<sub>B</sub>. A coluna B (leve) é mais alta. O desnível é:</p>
+<div class="formula-display">Δh = h<sub>B</sub> − h<sub>A</sub> = h<sub>B</sub> − (d<sub>B</sub>/d<sub>A</sub>)·h<sub>B</sub><br><br><b>Δh = h<sub>B</sub> · (d<sub>A</sub> − d<sub>B</sub>) / d<sub>A</sub></b></div>
+<div class="ex-answer">Δh = h<sub>B</sub>·(d<sub>A</sub> − d<sub>B</sub>)/d<sub>A</sub></div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">03</span><span class="ex-tag">Tubo de Hare · densidade</span></div>
+<h4>Enunciado</h4>
+<p>Tubo de Hare. h<sub>água</sub> = 27 cm, h<sub>álcool</sub> = 30 cm. μ<sub>água</sub> = 1,0·10³ kg/m³. Calcular a densidade do álcool.</p>
+<h4>Raciocínio</h4>
+<p>O tubo de Hare aspira os dois líquidos para cima a partir de cubas. Na superfície das cubas p = p<sub>atm</sub>; no topo do tubo (fechado), a pressão é uma só. Logo: μ<sub>água</sub>·h<sub>água</sub> = μ<sub>álcool</sub>·h<sub>álcool</sub>.</p>
+<h4>Solução</h4>
+<div class="formula-display">μ<sub>álc</sub> = μ<sub>água</sub> · (h<sub>água</sub>/h<sub>álc</sub>) = 1,0·10³ × (27/30)<br><b>μ<sub>álcool</sub> = 0,9·10³ kg/m³ = 900 kg/m³</b></div>
+<div class="ex-answer">μ<sub>álcool</sub> = 0,9·10³ kg/m³</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">04</span><span class="ex-tag">Mergulhador · pulmões</span></div>
+<h4>Enunciado</h4>
+<p>Pulmões suportam diferença máxima de 1/20 atm. Mergulhador respira por tubo até a superfície. Dados: 1 atm = 1,0·10⁵ Pa, μ<sub>água</sub> = 1,0·10³ kg/m³, g = 10 m/s². Profundidade máxima h?</p>
+<h4>Raciocínio</h4>
+<p>Ar no tubo está a 1 atm. No pulmão (à profundidade h), pressão externa = p<sub>atm</sub> + μ·g·h. A diferença (externa − interna) tem que ser ≤ 1/20 atm.</p>
+<h4>Solução</h4>
+<div class="formula-display">Δp<sub>max</sub> = (1/20)·10⁵ Pa = 5·10³ Pa<br>μ·g·h = 5·10³<br>10³ · 10 · h = 5·10³ → <b>h = 0,5 m = 50 cm</b></div>
+<div class="ex-answer">alternativa (b) 50 cm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">05</span><span class="ex-tag">Recipiente · 2 líquidos</span></div>
+<h4>Enunciado</h4>
+<p>Vaso com líquido 1 em cima (μ₁ = 0,80 g/cm³) e líquido 2 embaixo (μ₂ = 1,0 g/cm³). h₁ = 50 cm, h₂ = 50 cm. A na superfície, B na interface, C no fundo. <strong>a)</strong> Pressões hidrostáticas em A, B, C. <strong>b)</strong> Gráfico p × h.</p>
+<h4>Solução · a)</h4>
+<p>"Pressão hidrostática" = só a contribuição do líquido (sem somar p<sub>atm</sub>):</p>
+<div class="formula-display">p<sub>A</sub> = 0<br>p<sub>B</sub> = μ₁·g·h₁ = 800·10·0,50 = <b>4 000 Pa = 4 kPa</b><br>p<sub>C</sub> = p<sub>B</sub> + μ₂·g·h₂ = 4 000 + 1 000·10·0,50 = <b>9 000 Pa = 9 kPa</b></div>
+
+<h4>Solução · b)</h4>
+<p>Linha quebrada: inclinação menor (líquido 1) de 0 a 50 cm; inclinação maior (líquido 2) de 50 a 100 cm.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace;font-size:11px">
+  <line x1="60" y1="20" x2="60" y2="200" stroke="#243447" stroke-width="1.5"/>
+  <line x1="60" y1="200" x2="380" y2="200" stroke="#243447" stroke-width="1.5"/>
+  <text x="20" y="25" fill="#243447">p (kPa)</text>
+  <text x="350" y="220" fill="#243447">h (cm)</text>
+  <line x1="60" y1="200" x2="200" y2="160" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="200" y1="160" x2="340" y2="80" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="60" y1="160" x2="200" y2="160" stroke="#b08300" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="60" y1="80" x2="340" y2="80" stroke="#b08300" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="200" y1="80" x2="200" y2="200" stroke="#b08300" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="340" y1="80" x2="340" y2="200" stroke="#b08300" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="35" y="165" fill="#7a1f1f">4</text>
+  <text x="35" y="85" fill="#7a1f1f">9</text>
+  <text x="190" y="220" fill="#243447">50</text>
+  <text x="325" y="220" fill="#243447">100</text>
+  <circle cx="60" cy="200" r="3" fill="#7a1f1f"/>
+  <circle cx="200" cy="160" r="3" fill="#7a1f1f"/>
+  <circle cx="340" cy="80" r="3" fill="#7a1f1f"/>
+  <text x="65" y="215" fill="#7a1f1f">A</text>
+  <text x="205" y="155" fill="#7a1f1f">B</text>
+  <text x="345" y="75" fill="#7a1f1f">C</text>
+</svg>
+<div class="diagram-cap">Inclinação muda no ponto B (interface). Líquido mais denso → curva mais íngreme.</div>
+</div>
+
+<div class="ex-answer">p<sub>A</sub> = 0; p<sub>B</sub> = 4 kPa; p<sub>C</sub> = 9 kPa.</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">06</span><span class="ex-tag">UFRJ · imiscíveis</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U aberto. Coluna de líquido (1) tem 34,0 cm. Diferença entre a superfície livre de (2) na direita e a interface (na esquerda) é 2,0 cm. μ₁ = 0,80 g/cm³. Calcular μ₂.</p>
+<h4>Raciocínio</h4>
+<p>O líquido (1), menos denso, flutua sobre (2) no ramo esquerdo. No ramo direito, só há (2). Na interface (na esquerda), pressões iguais. À direita, acima do nível da interface, há uma coluna de (2) de altura 2,0 cm.</p>
+<h4>Solução</h4>
+<div class="formula-display">μ₁ · h₁ = μ₂ · h<sub>2</sub><br>0,80 × 34,0 = μ₂ × 2,0<br><b>μ₂ = 13,6 g/cm³</b> (é mercúrio)</div>
+<div class="ex-answer">μ₂ = 13,6 g/cm³ — mercúrio.</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">07</span><span class="ex-tag">PUC-RJ · tubo em U</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U: ramo A com seção 5,0 cm², ramo B com 2,5 cm². Inicialmente água nos dois lados, em equilíbrio. Despejam-se 25,0 cm³ de óleo (μ = 0,80 g/cm³) em A. Encontrar H (altura da superfície livre de A acima da de B). μ<sub>água</sub> = 1,0 g/cm³.</p>
+<h4>Raciocínio</h4>
+<p>Coluna de óleo: h<sub>óleo</sub> = V/A = 25/5,0 = <strong>5,0 cm</strong>.</p>
+<p>O óleo empurra a água em A para baixo: ela desce x em A e, por conservação de volume, sobe 2x em B (área de B é metade). Logo, a água em B subiu 3x acima do nível antigo da interface.</p>
+<p>Stevin no nível da interface (em A): p<sub>atm</sub> + μ<sub>óleo</sub>·g·5,0 = p<sub>atm</sub> + μ<sub>água</sub>·g·3x → 0,80·5,0 = 1,0·3x → <strong>x = 4/3 cm</strong>.</p>
+<h4>Calculando H</h4>
+<p>Topo do óleo (superfície livre em A) acima da interface: 5,0 cm. Superfície da água em B acima da interface: 2x = 8/3 cm.</p>
+<p>Cuidado: H é medido entre as duas superfícies livres dos dois ramos, considerando que a água em A desceu x e a de B subiu 2x do nível inicial. Marcando tudo a partir da base:</p>
+<div class="formula-display">H = (5,0 cm de óleo) − (3x de água a mais em B) = 5,0 − 3·(4/3) = 5,0 − 4,0 = <b>1,0 cm</b></div>
+<div class="ex-answer">alternativa (b) 1,0 cm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">08</span><span class="ex-tag">Bahiana · pressão na montanha</span></div>
+<h4>Enunciado</h4>
+<p>Dois tubos em U no alto da montanha. <strong>Tubo 1</strong> (aberto nas duas pontas): água em coluna de 34,0 cm e substância S de 2,5 cm acima da interface. <strong>Tubo 2</strong> (uma ponta fechada com vácuo): coluna de S de 68,4 cm. Calcular a pressão atmosférica. Dados: g = 10 m/s²; μ<sub>água</sub> = 1,0 kg/L; 1 atm = 1,0·10⁵ Pa.</p>
+<h4>Etapa 1 · densidade de S (tubo 1)</h4>
+<div class="formula-display">μ<sub>água</sub>·h<sub>água</sub> = μ<sub>S</sub>·h<sub>S</sub><br>1,0·34,0 = μ<sub>S</sub>·2,5 → μ<sub>S</sub> = 13,6 g/cm³ = 13,6·10³ kg/m³</div>
+<h4>Etapa 2 · barômetro (tubo 2)</h4>
+<div class="formula-display">p<sub>atm</sub> = μ<sub>S</sub>·g·h<br>p<sub>atm</sub> = 13,6·10³ · 10 · 0,684 ≈ 93 024 Pa ≈ <b>0,93·10⁵ Pa = 0,93 atm</b></div>
+<div class="ex-answer">alternativa (b) 0,93 atm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">09</span><span class="ex-tag">FAAP · manômetro</span></div>
+<h4>Enunciado</h4>
+<p>Manômetro em U com Hg. p<sub>atm</sub> = 72 cmHg; desnível = 50 cm (lado aberto mais alto). Pressão do gás?</p>
+<h4>Solução</h4>
+<div class="formula-display">p<sub>gás</sub> = p<sub>atm</sub> + h = 72 + 50 = <b>122 cmHg</b></div>
+<div class="ex-answer">p<sub>gás</sub> = 122 cmHg</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">10</span><span class="ex-tag">Mack · tubo em U</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U, dois imiscíveis (0,80 e 1,0 g/cm³). Desnível entre superfícies livres h = 2,0 cm. Encontrar h₁ e h₂ (alturas medidas da interface).</p>
+<h4>Solução</h4>
+<p>O líquido leve (0,80) tem coluna mais alta (h₁); o denso (1,0), coluna menor (h₂). Na interface:</p>
+<div class="formula-display">0,80·h₁ = 1,0·h₂ → h₂ = 0,8·h₁<br>h₁ − h₂ = 2,0 → 0,2·h₁ = 2,0<br><b>h₁ = 10 cm; h₂ = 8,0 cm</b></div>
+<div class="ex-answer">alternativa (c) 10 cm e 8,0 cm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">11</span><span class="ex-tag">Gráfico p(x)</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U com dois imiscíveis. Eixo Ox atravessa horizontalmente o sistema, a uma altura fixa. Qual gráfico mostra a pressão absoluta p(x) ao longo do eixo?</p>
+<h4>Raciocínio</h4>
+<p>Andando ao longo de Ox, em parte do trajeto estamos fora do tubo (p = p<sub>atm</sub>) e em parte estamos dentro, em colunas de líquidos diferentes. Cada coluna acima do nível do eixo soma μgh à pressão atmosférica.</p>
+<p>O gráfico correto mostra:</p>
+<ul>
+  <li>Patamar em p<sub>0</sub> = p<sub>atm</sub> nas regiões externas ao tubo.</li>
+  <li>Em cada ramo, um patamar acima de p<sub>0</sub>, proporcional à coluna de líquido acima.</li>
+  <li>Os <strong>dois patamares têm alturas diferentes</strong> (líquidos diferentes, alturas diferentes).</li>
+</ul>
+<div class="ex-answer">Alternativa (a): dois patamares de alturas distintas acima de p<sub>0</sub>, com retorno a p<sub>0</sub> entre os ramos. É o gráfico padrão para esse problema.</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">12</span><span class="ex-tag">Torricelli inclinado</span></div>
+<h4>Enunciado</h4>
+<p>Torricelli ao nível do mar (p<sub>atm</sub> = 1,01·10⁵ N/m², g = 9,81 m/s²). Tubo inclinado: comprimento da coluna ao longo do tubo é L = 1,51 m. μ<sub>Hg</sub> = 13,6 g/cm³. Encontrar α (ângulo entre o tubo e a vertical).</p>
+<h4>Raciocínio</h4>
+<p>A Lei de Stevin usa a <strong>altura vertical</strong>, não o comprimento ao longo do tubo. Altura efetiva = L·cos α.</p>
+<h4>Solução</h4>
+<div class="formula-display">p<sub>atm</sub> = μ<sub>Hg</sub>·g·(L·cos α)<br>1,01·10⁵ = 13 600·9,81·1,51·cos α<br>1,01·10⁵ ≈ 2,014·10⁵ · cos α<br>cos α ≈ 0,5015 → <b>α ≈ 60°</b></div>
+<div class="ex-answer">α ≈ 60°</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">13</span><span class="ex-tag">Cesgranrio · canudos</span></div>
+<h4>Enunciado</h4>
+<p>Rapaz aspira água (8,0 cm) e óleo (10,0 cm) simultaneamente em dois canudos. Razão μ<sub>óleo</sub>/μ<sub>água</sub>?</p>
+<h4>Raciocínio</h4>
+<p>A pressão na boca é a mesma para os dois canudos. A pressão na superfície dos dois copos também (= p<sub>atm</sub>). Logo, a coluna líquida em cada canudo produz a mesma diferença de pressão.</p>
+<div class="formula-display">μ<sub>água</sub>·g·8,0 = μ<sub>óleo</sub>·g·10,0<br>μ<sub>óleo</sub>/μ<sub>água</sub> = 8,0/10,0 = <b>0,80</b></div>
+<div class="ex-answer">μ<sub>óleo</sub> = 0,80 · μ<sub>água</sub></div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">14</span><span class="ex-tag">Tubo em U · volume máximo</span></div>
+<h4>Enunciado</h4>
+<p>Tubo em U, área constante 4,0 cm². Inicialmente água em equilíbrio (30 cm em cada ramo, com mais 30 cm vazios em cima). p<sub>atm</sub> = 1,00·10⁵ Pa, g = 10 m/s². <strong>a)</strong> Volume máximo de óleo (μ = 0,80 g/cm³) no ramo esquerdo. <strong>b)</strong> Gráfico da pressão absoluta ao longo de xx' com esse volume.</p>
+<h4>Solução · a)</h4>
+<p>Despejando óleo (coluna h<sub>óleo</sub>) à esquerda, a água desce d à esquerda e sobe d à direita (áreas iguais). Equilíbrio (Stevin no nível da nova interface):</p>
+<div class="formula-display">μ<sub>óleo</sub>·h<sub>óleo</sub> = μ<sub>água</sub>·2d → 0,8·h<sub>óleo</sub> = 2d<br><b>h<sub>óleo</sub> = 2,5·d</b></div>
+<p>Limites físicos:</p>
+<dl class="vars">
+  <dt>Direita:</dt><dd>água sobe d; espaço disponível = 30 cm → d ≤ 30 cm</dd>
+  <dt>Esquerda:</dt><dd>topo do óleo = (30 − d) + 2,5d = 30 + 1,5d; espaço total = 60 cm → 1,5d ≤ 30 → d ≤ 20 cm</dd>
+</dl>
+<p>Limite menor manda: <strong>d = 20 cm, h<sub>óleo</sub> = 50 cm</strong>.</p>
+<div class="formula-display">V<sub>óleo,max</sub> = A·h<sub>óleo</sub> = 4,0 × 50 = <b>200 cm³</b></div>
+
+<h4>Solução · b)</h4>
+<p>Percurso xx' do topo esquerdo ao topo direito:</p>
+<ol>
+  <li><strong>x</strong>: p = p<sub>atm</sub> = 10⁵ Pa.</li>
+  <li>Desce 50 cm pelo óleo: Δp = 0,80·10³·10·0,50 = 4·10³ Pa → 1,04·10⁵ Pa na interface.</li>
+  <li>Desce mais 10 cm pela água até a base: Δp = 10³·10·0,10 = 10³ Pa → 1,05·10⁵ Pa no fundo.</li>
+  <li>Trecho horizontal (40 cm): pressão constante = 1,05·10⁵ Pa.</li>
+  <li>Sobe 50 cm de água no ramo direito: Δp = −5·10³ → 1,00·10⁵ Pa no topo da água.</li>
+  <li>10 cm de ar até x': p = p<sub>atm</sub>.</li>
+</ol>
+
+<div class="diagram">
+<svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace;font-size:10px">
+  <line x1="60" y1="20" x2="60" y2="180" stroke="#243447" stroke-width="1.5"/>
+  <line x1="60" y1="180" x2="440" y2="180" stroke="#243447" stroke-width="1.5"/>
+  <text x="20" y="25" fill="#243447">p (10⁵Pa)</text>
+  <text x="395" y="200" fill="#243447">posição</text>
+  <line x1="60" y1="140" x2="440" y2="140" stroke="#b08300" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <text x="30" y="145" fill="#b08300">1,00</text>
+  <text x="30" y="105" fill="#b08300">1,04</text>
+  <text x="30" y="90" fill="#b08300">1,05</text>
+  <line x1="60" y1="140" x2="130" y2="100" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="130" y1="100" x2="150" y2="90" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="150" y1="90" x2="280" y2="90" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="280" y1="90" x2="340" y2="140" stroke="#7a1f1f" stroke-width="3"/>
+  <line x1="340" y1="140" x2="440" y2="140" stroke="#7a1f1f" stroke-width="3"/>
+  <text x="55" y="195" fill="#243447">x</text>
+  <text x="115" y="195" fill="#243447">interface</text>
+  <text x="265" y="195" fill="#243447">fundo</text>
+  <text x="330" y="195" fill="#243447">topo H₂O</text>
+  <text x="430" y="195" fill="#243447">x'</text>
+</svg>
+<div class="diagram-cap">Pressão absoluta ao longo de xx'. Pico de pressão na base (1,05·10⁵ Pa); retorna a p<sub>atm</sub> no topo direito.</div>
+</div>
+
+<div class="ex-answer">a) V<sub>óleo,max</sub> = 200 cm³; b) Pressão sobe pelo óleo, sobe um pouco mais pela água, fica constante no trecho horizontal e desce voltando à p<sub>atm</sub> no ramo direito.</div>
+</div>
+
+</div>
+</section>
+
+<div class="part" id="parte2">
+<div class="wrap">
+<span class="part-num">Parte 02 · Lista 05</span>
+<h2>Princípio de <span class="italic">Pascal</span></h2>
+<p>Variações de pressão se propagam sem perda em fluidos incompressíveis. Daí nascem a prensa hidráulica, o freio do carro e o macaco do mecânico.</p>
+</div>
+</div>
+
+<section id="pascal">
+<div class="wrap">
+<span class="section-marker">Capítulo 5 · Teoria</span>
+<h2>O Princípio de Pascal</h2>
+
+<p>Em 1663, Blaise Pascal partiu de algo aparentemente óbvio. Em um líquido em equilíbrio, dois pontos A (em cima) e B (embaixo) satisfazem:</p>
+<div class="formula-display">p<sub>B</sub> = p<sub>A</sub> + μ·g·h</div>
+
+<p>Aperte um pistão em A, fazendo p<sub>A</sub> aumentar de Δp. Como μ, g e h não mudaram (líquido incompressível), a parcela μ·g·h continua a mesma. Portanto, p<sub>B</sub> aumenta da mesma quantidade Δp.</p>
+
+<blockquote>Os líquidos transmitem integralmente as variações de pressão que recebem.</blockquote>
+
+<p>Qualquer variação de pressão aplicada em um ponto qualquer se transmite — sem perdas — para <strong>todos</strong> os outros pontos do fluido em equilíbrio. Essa é a Lei de Pascal.</p>
+
+<div class="box formula">
+<span class="box-label">Lei de Pascal</span>
+<div class="formula-display">Δp<sub>A</sub> = Δp<sub>B</sub><span class="lbl">A variação de pressão é a mesma em qualquer ponto do fluido.</span></div>
+</div>
+
+</div>
+</section>
+
+<section id="prensa">
+<div class="wrap">
+<span class="section-marker">Capítulo 6</span>
+<h2>Prensa hidráulica</h2>
+
+<p>A aplicação mais cobrada. Dois cilindros conectados, mesmo líquido, vedados por êmbolos sem atrito. Um êmbolo tem área pequena S<sub>A</sub>; o outro, área grande S<sub>B</sub>.</p>
+
+<div class="ascii">       │↓F_A│              │↑F_B│
+       │ A  │              │ B  │
+       ├────┤              ├────┤
+       │    │              │    │
+       │    │              │    │
+       ╰────╯──────────────╰────╯
+            ←──── líquido ────→
+         área S_A  ≪  área S_B</div>
+
+<p>Aplicando F<sub>A</sub> no êmbolo pequeno, surge ali a pressão p = F<sub>A</sub>/S<sub>A</sub>. Pela Lei de Pascal, essa pressão se propaga ao outro lado, gerando F<sub>B</sub>:</p>
+
+<div class="box formula">
+<span class="box-label">Equação da prensa hidráulica</span>
+<div class="formula-display">F<sub>A</sub> / S<sub>A</sub> = F<sub>B</sub> / S<sub>B</sub><br>→ F<sub>B</sub> = F<sub>A</sub> · (S<sub>B</sub>/S<sub>A</sub>)</div>
+</div>
+
+<p>Como S<sub>B</sub> &gt; S<sub>A</sub>, F<sub>B</sub> &gt; F<sub>A</sub>: <strong>a força é multiplicada</strong>. Mecanismo que permite levantar carros pesados com força humana modesta.</p>
+
+<h3>Vantagem mecânica</h3>
+
+<div class="box formula">
+<span class="box-label">Vantagem mecânica (V<sub>m</sub>)</span>
+<div class="formula-display">V<sub>m</sub> = F<sub>B</sub>/F<sub>A</sub> = S<sub>B</sub>/S<sub>A</sub><br>(para êmbolos cilíndricos)<br>V<sub>m</sub> = (R<sub>B</sub>/R<sub>A</sub>)²</div>
+</div>
+
+<p>Se a razão entre os raios é 10, a vantagem mecânica é 100.</p>
+
+<h3>Conservação do trabalho</h3>
+
+<p>A energia não vem de graça. O êmbolo A desce d<sub>A</sub>, empurrando um volume V = S<sub>A</sub>·d<sub>A</sub>. Por incompressibilidade, esse volume aparece em B, fazendo o êmbolo subir d<sub>B</sub>: S<sub>B</sub>·d<sub>B</sub> = S<sub>A</sub>·d<sub>A</sub>.</p>
+
+<div class="formula-display">d<sub>A</sub>/d<sub>B</sub> = S<sub>B</sub>/S<sub>A</sub></div>
+
+<p>Multiplicando essa relação pela equação da prensa:</p>
+<div class="formula-display"><b>F<sub>A</sub>·d<sub>A</sub> = F<sub>B</sub>·d<sub>B</sub></b><br>(trabalho aplicado = trabalho transmitido)</div>
+
+<div class="box success">
+<span class="box-label">Princípio profundo</span>
+<p>O <strong>trabalho é conservado</strong>. A prensa multiplica força <em>às custas</em> de deslocamento: para levantar um carro 1 metro com 1/100 da força, é preciso baixar o êmbolo pequeno 100 metros. Não há almoço grátis. Princípio universal das máquinas simples.</p>
+</div>
+
+</div>
+</section>
+
+<section id="sifao">
+<div class="wrap">
+<span class="section-marker">Capítulo 7</span>
+<h2>Sifão</h2>
+
+<p>Aplicação curiosa da Lei de Stevin. Tubo recurvado com uma ponta dentro de um recipiente e a outra fora, em nível mais baixo. Preenchido (escorvado) com o líquido, "puxa" o líquido para fora — só a gravidade trabalhando.</p>
+
+<div class="ascii">                   ___________
+                  /           \
+                 /     B       \
+                /               \
+               │   (cotovelo)    │
+               │                 │
+       ┌───────┘                 │
+       │                         │
+       │  A                      │
+       │ ┌─────┐                 │
+       │ │  ▽  │ líquido         ↓
+       │ └─────┘                 C ← saída
+       └───────────────────────────</div>
+
+<p>Pela Lei de Stevin: p<sub>B</sub> = p<sub>C</sub> − μ·g·h<sub>BC</sub> (B está acima de C). Condições de funcionamento:</p>
+
+<ul>
+  <li>A extremidade de saída (C) tem que estar <strong>abaixo</strong> da superfície livre do reservatório (A).</li>
+  <li>O cotovelo (B) não pode ser tão alto que a pressão lá fique negativa: μ·g·a &lt; p<sub>atm</sub> (a = altura do cotovelo acima de A).</li>
+</ul>
+
+<div class="box tip">
+<span class="box-label">Por que funciona</span>
+<p>É a pressão atmosférica empurrando o líquido para cima dentro do tubo, vencida pela diferença de altura entre A e C. Sem atmosfera, sifão não funciona.</p>
+</div>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="exercicios05">
+<div class="wrap">
+<span class="section-marker">Lista 05 · resolução completa</span>
+<h2>Princípio de Pascal · 6 exercícios</h2>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">01</span><span class="ex-tag">Elevador de furgão</span></div>
+<h4>Enunciado</h4>
+<p>Prensa hidráulica. S₁ = 1,0·10² cm², S₂ = 2,0·10⁴ cm². Massa do furgão = 2,0 t, g = 10 m/s². <strong>a)</strong> F₁ para o furgão subir em MRU. <strong>b)</strong> Deslocamento de S₁ para o furgão subir 1,0 m.</p>
+<h4>Solução · a)</h4>
+<p>Em MRU (a = 0), F₂ = peso do furgão.</p>
+<div class="formula-display">F₂ = m·g = 2 000·10 = 20 000 N<br>F₁ = F₂·(S₁/S₂) = 20 000·(100/20 000) = <b>100 N</b></div>
+<h4>Solução · b)</h4>
+<div class="formula-display">S₁·d₁ = S₂·d₂<br>d₁ = (S₂/S₁)·d₂ = (20 000/100)·1,0 = <b>200 m</b></div>
+<div class="ex-answer">a) F₁ = 100 N; b) d₁ = 200 m</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">02</span><span class="ex-tag">Seringa</span></div>
+<h4>Enunciado</h4>
+<p>Seringa: pistão de diâmetro D = 1,0 cm, agulha de diâmetro d = 1,0 mm. F = 0,50 N no pistão. Calcular F' que o líquido aplica no braço.</p>
+<h4>Raciocínio</h4>
+<p>Caso <em>inverso</em> da prensa: força entra pela área <strong>grande</strong> e sai pela <strong>pequena</strong>. A pressão é a mesma, mas a força diminui proporcionalmente à área.</p>
+<h4>Solução</h4>
+<div class="formula-display">F' = F·(A<sub>agulha</sub>/A<sub>pistão</sub>) = F·(d/D)²<br>F' = 0,50·(0,1/1,0)² = 0,50·0,01 = <b>5·10⁻³ N = 5 mN</b></div>
+<div class="box tip">
+<span class="box-label">Pegadinha</span>
+<p>Por que injeção não machuca tanto? Porque a força no braço é minúscula, embora a <em>pressão</em> seja altíssima. Você sente a agulha, não a força do líquido.</p>
+</div>
+<div class="ex-answer">F' = 5·10⁻³ N</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">03</span><span class="ex-tag">UNIUBE · elevador</span></div>
+<h4>Enunciado</h4>
+<p>Elevador para carros até 2 t. Pistão menor: D₁ = 0,10 m, F<sub>max</sub> = 200 N. g = 10 m/s². Diâmetro do pistão maior?</p>
+<h4>Solução</h4>
+<div class="formula-display">F<sub>maior</sub> = 2 000·10 = 20 000 N<br>A₂/A₁ = F₂/F₁ = 20 000/200 = 100<br>(D₂/D₁)² = 100 → D₂ = 10·D₁<br><b>D₂ = 1,0 m</b></div>
+<div class="ex-answer">alternativa (c) 1,0 m</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">04</span><span class="ex-tag">Prensa com alavanca</span></div>
+<h4>Enunciado</h4>
+<p>Prensa hidráulica + alavanca. f = 10 N na extremidade A; ponto fixo a 10 cm de A e a 10 cm do êmbolo pequeno; a₂/a₁ = 5. Encontrar F transmitida ao êmbolo maior.</p>
+<h4>Etapa 1 · alavanca</h4>
+<p>Braços iguais (10 cm de cada lado) → força transmitida ao êmbolo pequeno = 10 N.</p>
+<h4>Etapa 2 · prensa</h4>
+<div class="formula-display">F = 10·(a₂/a₁) = 10·5 = <b>50 N</b></div>
+<div class="ex-answer">alternativa (c) 50 N</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">05</span><span class="ex-tag">OBF · freio hidráulico</span></div>
+<h4>Enunciado</h4>
+<p>Freio. Pistão de comando: 100 mm², deslocado 2,0 cm. Êmbolo de freio: 400 mm². Deslocamento do êmbolo do freio?</p>
+<h4>Solução</h4>
+<div class="formula-display">A₁·d₁ = A₂·d₂<br>100·2,0 = 400·d₂<br><b>d₂ = 0,5 cm</b></div>
+<div class="ex-answer">alternativa (c) 0,5 cm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">06</span><span class="ex-tag">VUNESP · três pistões</span></div>
+<h4>Enunciado</h4>
+<p>Três pistões em contato com o mesmo fluido incompressível. Áreas S, 3S, 2S. Força F aplicada no pistão 2 (área 3S). F₁ e F₃ para os outros pistões não se moverem?</p>
+<h4>Solução</h4>
+<p>Pressão transmitida pelo fluido: p = F/(3S). Para o pistão 1 (área S):</p>
+<div class="formula-display">F₁ = p·S = [F/(3S)]·S = <b>F/3</b></div>
+<p>Para o pistão 3 (área 2S):</p>
+<div class="formula-display">F₃ = p·(2S) = <b>2F/3</b></div>
+<div class="ex-answer">alternativa (b) F/3 e 2F/3</div>
+</div>
+
+</div>
+</section>
+
+<div class="part" id="parte3">
+<div class="wrap">
+<span class="part-num">Parte 03 · Lista 06</span>
+<h2>Gases <span class="italic">perfeitos</span></h2>
+<p>Quando a hidrostática encontra a termodinâmica. Pressão, volume e temperatura conversam por uma única equação.</p>
+</div>
+</div>
+
+<section id="gases">
+<div class="wrap">
+<span class="section-marker">Capítulo 8 · Teoria</span>
+<h2>O modelo de gás perfeito</h2>
+
+<p>Um <strong>gás perfeito</strong> (ou gás ideal) é uma idealização matemática que descreve bem gases reais em condições de <em>baixa pressão</em> e <em>alta temperatura</em> (longe da liquefação). Hipóteses do modelo:</p>
+
+<ul>
+  <li>As moléculas são pontuais (volume desprezível).</li>
+  <li>Não há forças de atração entre elas.</li>
+  <li>As colisões são <strong>perfeitamente elásticas</strong>.</li>
+  <li>Movimento caótico e contínuo.</li>
+</ul>
+
+<p>Gases reais como N₂, O₂, He, H₂ se comportam quase como ideais nas condições normais. Só vapor d'água prestes a condensar, ou gases em pressão muito alta, fogem do modelo.</p>
+
+<h3>Variáveis de estado</h3>
+
+<p>Três grandezas descrevem o estado de uma quantidade fixa de gás perfeito:</p>
+
+<table>
+  <thead><tr><th>Grandeza</th><th>Símbolo</th><th>Unidade SI</th><th>Observação</th></tr></thead>
+  <tbody>
+    <tr><td>Pressão</td><td>P</td><td>Pa</td><td>Mede o impacto médio das moléculas nas paredes.</td></tr>
+    <tr><td>Volume</td><td>V</td><td>m³</td><td>Volume do recipiente.</td></tr>
+    <tr><td>Temperatura</td><td>T</td><td>K (kelvin)</td><td>SEMPRE em kelvin nas fórmulas dos gases.</td></tr>
+  </tbody>
+</table>
+
+<div class="box warn">
+<span class="box-label">A regra que mais derruba aluno</span>
+<p>Nas fórmulas dos gases perfeitos, <strong>a temperatura tem que estar em kelvin</strong>. Sempre. Sem exceção. Converte: T(K) = T(°C) + 273.</p>
+<p>27 °C = 300 K · 0 °C = 273 K · 100 °C = 373 K · −273 °C = 0 K (zero absoluto).</p>
+</div>
+
+</div>
+</section>
+
+<section id="transformacoes">
+<div class="wrap">
+<span class="section-marker">Capítulo 9</span>
+<h2>As três transformações gasosas básicas</h2>
+
+<p>Manter uma grandeza constante e analisar como as outras duas se relacionam.</p>
+
+<h3>Transformação isotérmica · Lei de Boyle</h3>
+<p>T constante. P e V variam.</p>
+<div class="box formula">
+<span class="box-label">Lei de Boyle (1662)</span>
+<div class="formula-display">P · V = constante<br>P₁ · V₁ = P₂ · V₂</div>
+</div>
+<p>P e V são <strong>inversamente proporcionais</strong>. Gráfico P × V é uma <strong>hipérbole</strong> (isoterma).</p>
+
+<h3>Transformação isobárica · Lei de Charles</h3>
+<p>P constante. V e T variam.</p>
+<div class="box formula">
+<span class="box-label">Lei de Charles (1787)</span>
+<div class="formula-display">V / T = constante<br>V₁/T₁ = V₂/T₂</div>
+</div>
+<p>V e T <strong>diretamente proporcionais</strong> (em kelvin). Gráfico V × T é reta passando pela origem.</p>
+
+<h3>Transformação isovolumétrica (isocórica) · Gay-Lussac</h3>
+<p>V constante. P e T variam.</p>
+<div class="box formula">
+<span class="box-label">Lei de Gay-Lussac (1802)</span>
+<div class="formula-display">P / T = constante<br>P₁/T₁ = P₂/T₂</div>
+</div>
+<p>Aquecer gás em recipiente rígido aumenta a pressão. Por isso latas de aerosol explodem no calor.</p>
+
+<div class="grid-2">
+  <div class="box">
+    <span class="box-label" style="color:var(--burgundy)">Resumo visual</span>
+    <table style="margin:.5rem 0;box-shadow:none">
+      <tr><th>Transformação</th><th>Const.</th><th>Lei</th></tr>
+      <tr><td>Isotérmica</td><td>T</td><td>PV = k</td></tr>
+      <tr><td>Isobárica</td><td>P</td><td>V/T = k</td></tr>
+      <tr><td>Isocórica</td><td>V</td><td>P/T = k</td></tr>
+    </table>
+  </div>
+  <div class="box">
+    <span class="box-label" style="color:var(--burgundy)">Forma dos gráficos</span>
+    <ul>
+      <li><strong>P × V isotérmica:</strong> hipérbole.</li>
+      <li><strong>V × T isobárica:</strong> reta pela origem.</li>
+      <li><strong>P × T isocórica:</strong> reta pela origem.</li>
+      <li><strong>P × V isobárica:</strong> reta horizontal.</li>
+      <li><strong>P × V isocórica:</strong> reta vertical.</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+</section>
+
+<section id="clapeyron">
+<div class="wrap">
+<span class="section-marker">Capítulo 10</span>
+<h2>Equação geral e equação de Clapeyron</h2>
+
+<p>As três leis acima são casos particulares de algo mais geral. Para uma quantidade <em>fixa</em> de gás (n constante):</p>
+
+<div class="box formula">
+<span class="box-label">Lei Geral dos Gases (n constante)</span>
+<div class="formula-display">P · V / T = constante<br><b>P₁V₁/T₁ = P₂V₂/T₂</b><span class="lbl">Use SEMPRE T em kelvin.</span></div>
+</div>
+
+<p>Quando a <em>quantidade de matéria</em> também varia (gás escapa, é injetado), use Clapeyron:</p>
+
+<div class="box formula">
+<span class="box-label">Equação de Clapeyron</span>
+<div class="formula-display">P · V = n · R · T</div>
+</div>
+
+<dl class="vars">
+  <dt>n</dt><dd>número de mols do gás</dd>
+  <dt>R</dt><dd>constante universal dos gases ≈ 8,31 J/(mol·K) ou 0,082 atm·L/(mol·K)</dd>
+  <dt>T</dt><dd>temperatura absoluta em kelvin</dd>
+</dl>
+
+<div class="box tip">
+<span class="box-label">Estratégia para problemas</span>
+<ol>
+  <li>Identifique qual grandeza está constante.</li>
+  <li>Se T const → Boyle. Se P const → Charles. Se V const → Gay-Lussac.</li>
+  <li>Se mais de uma varia <strong>e</strong> n é constante → Lei Geral (PV/T).</li>
+  <li>Se a quantidade de gás muda → Clapeyron com mol.</li>
+  <li><strong>Antes de qualquer conta, converta °C para K.</strong></li>
+</ol>
+</div>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="exercicios06">
+<div class="wrap">
+<span class="section-marker">Lista 06 · resolução completa</span>
+<h2>Gases Perfeitos I · 7 exercícios</h2>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">01</span><span class="ex-tag">ENEM · lata amassada</span></div>
+<h4>Enunciado</h4>
+<p>Professor aquece lata com pouca água até ferver, formando vapor. Tampa e despeja água fria — a lata se amassa abruptamente. Qual aluno acertou?<br>(a) "água fria contrai o metal"; (b) "lata fica frágil"; (c) "pressão atmosférica amassa a lata"; (d) "vapor frio puxa as paredes"; (e) "impacto das gotas amassa a lata".</p>
+<h4>Análise</h4>
+<p>Quando a lata fechada esfria, o vapor d'água condensa rapidamente. O volume de água líquida resultante é dezenas de milhares de vezes <em>menor</em> que o volume do vapor. Como o recipiente está fechado, n (gás) cai drasticamente. Pela Lei Geral, <strong>a pressão interna despenca</strong>.</p>
+<p>Com p<sub>int</sub> &lt; p<sub>ext</sub> = 1 atm, a atmosfera empurra as paredes para dentro. Não é a água fria que esmaga — é a <strong>atmosfera</strong>.</p>
+<div class="ex-answer">alternativa (c) "a pressão atmosférica amassa a lata"</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">02</span><span class="ex-tag">Válvula · gás escapa</span></div>
+<h4>Enunciado</h4>
+<p>Gás perfeito a 27 °C em recipiente de volume constante, com válvula que mantém P constante (deixa escapar). Aquecer a que T para 1/6 do gás escapar?</p>
+<h4>Raciocínio</h4>
+<p>V e P constantes; n e T variam. Use Clapeyron: P·V = n·R·T → n·T = constante.</p>
+<h4>Cálculo</h4>
+<dl class="vars">
+  <dt>T₁:</dt><dd>27 °C = 300 K</dd>
+  <dt>n₂:</dt><dd>(5/6)·n₁ (sobrou 5/6)</dd>
+</dl>
+<div class="formula-display">n₁·T₁ = n₂·T₂<br>n₁·300 = (5/6)n₁·T₂<br>T₂ = 300·(6/5) = <b>360 K = 87 °C</b></div>
+<div class="ex-answer">T₂ = 360 K (= 87 °C)</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">03</span><span class="ex-tag">Tubo · pistão · dois gases</span></div>
+<h4>Enunciado</h4>
+<p>Tubo fechado de L = 100 cm, seção constante, pistão móvel separando duas regiões. A: 1 mol H₂ a 300 K. B: 2 mol N₂ a 600 K. Posição de equilíbrio do pistão?</p>
+<h4>Raciocínio</h4>
+<p>Pistão sem atrito em equilíbrio → pressões iguais dos dois lados. Por Clapeyron:</p>
+<div class="formula-display">P<sub>A</sub> = n<sub>A</sub>·R·T<sub>A</sub>/V<sub>A</sub>; P<sub>B</sub> = n<sub>B</sub>·R·T<sub>B</sub>/V<sub>B</sub><br>Igualando, com V = S·x e S constante:<br>n<sub>A</sub>·T<sub>A</sub>/x<sub>A</sub> = n<sub>B</sub>·T<sub>B</sub>/x<sub>B</sub><br>1·300/x<sub>A</sub> = 2·600/x<sub>B</sub><br>x<sub>B</sub> = 4·x<sub>A</sub></div>
+<p>Com x<sub>A</sub> + x<sub>B</sub> = 100:</p>
+<div class="formula-display">5·x<sub>A</sub> = 100 → <b>x<sub>A</sub> = 20 cm; x<sub>B</sub> = 80 cm</b></div>
+<div class="ex-answer">Pistão a 20 cm da extremidade A.</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">04</span><span class="ex-tag">ENEM · cabine de avião</span></div>
+<h4>Enunciado</h4>
+<p>Tabela: a 2 000 m, P = 0,8 bar; a 10 000 m, P = 0,2 bar; M ≈ 28,96 g/mol. ρ = (P·M)/(R·T). Razão entre densidade do ar na cabine (equivalente a 2 000 m) e no exterior (10 000 m)?</p>
+<h4>Raciocínio</h4>
+<p>M e R iguais nos dois casos → ρ depende só de P/T. Considere T<sub>cabine</sub> ≈ 27 °C = 300 K (agradável) e T<sub>ext</sub>(10 km) ≈ −48 °C = 225 K (do gráfico do enunciado).</p>
+<h4>Solução</h4>
+<div class="formula-display">ρ<sub>cab</sub>/ρ<sub>ext</sub> = (P<sub>cab</sub>/T<sub>cab</sub>) / (P<sub>ext</sub>/T<sub>ext</sub>)<br>= (0,8/300) / (0,2/225)<br>= (0,8·225)/(0,2·300) = 180/60 = <b>3</b></div>
+<div class="ex-answer">alternativa (c) três vezes maior</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">05</span><span class="ex-tag">Lei geral · três variáveis</span></div>
+<h4>Enunciado</h4>
+<p>V₁ = 8,0 L; T₁ = 7,0 °C; P₁ = 4,0 atm. Reduz V para 6,0 L e aquece. P₂ = 10 atm. T₂?</p>
+<h4>Solução</h4>
+<p>Massa constante → Lei Geral.</p>
+<div class="formula-display">T₁ = 7 + 273 = 280 K<br>P₁V₁/T₁ = P₂V₂/T₂<br>(4·8)/280 = (10·6)/T₂<br>T₂ = 60·280/32 = <b>525 K (≈ 252 °C)</b></div>
+<div class="ex-answer">T₂ = 525 K</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">06</span><span class="ex-tag">Escape + aquecimento</span></div>
+<h4>Enunciado</h4>
+<p>V constante. T₀ = 0 °C, P₀ = 6,0 atm. Deixa escapar 20% do gás (ficam 80%) e aquece a 91 °C. Nova pressão?</p>
+<h4>Solução</h4>
+<p>n varia → use Clapeyron.</p>
+<div class="formula-display">T₀ = 273 K; T = 91 + 273 = 364 K<br>Inicial: P₀·V = n·R·T₀<br>Final: P·V = (0,8n)·R·T<br>Dividindo: P/P₀ = 0,8·(T/T₀)</div>
+<p>Note que 364/273 = 4/3:</p>
+<div class="formula-display">P = 6,0 · 0,8 · (4/3) = 4,8 · (4/3) = <b>6,4 atm</b></div>
+<div class="ex-answer">P = 6,4 atm</div>
+</div>
+
+<div class="ex">
+<div class="ex-head"><span class="ex-num">07</span><span class="ex-tag">Ciclo de transformações</span></div>
+<h4>Enunciado</h4>
+<p>Estado 1: P₁ = 2,0 atm, V₁ = 1,0 L, T₁ = 200 K.<br>
+<strong>a)</strong> Isométrica até P dobrar (estado 2). T₂?<br>
+<strong>b)</strong> Isotérmica até P ficar 4 vezes menor (estado 3). V₃?<br>
+<strong>c)</strong> Isobárica reduzindo V em 60% (estado 4). T₄?<br>
+<strong>d)</strong> Gráfico P × V.</p>
+
+<h4>Solução · a) Isométrica (V const)</h4>
+<div class="formula-display">P₁/T₁ = P₂/T₂; P₂ = 2·P₁ = 4,0 atm<br>2/200 = 4/T₂ → <b>T₂ = 400 K</b>; V₂ = 1,0 L</div>
+
+<h4>Solução · b) Isotérmica (T const)</h4>
+<div class="formula-display">P₂V₂ = P₃V₃; P₃ = P₂/4 = 1,0 atm<br>4·1 = 1·V₃ → <b>V₃ = 4,0 L</b>; T₃ = 400 K</div>
+
+<h4>Solução · c) Isobárica (P const)</h4>
+<p>"V<sub>4</sub> reduzido de 60%" significa V₄ = 0,40·V₃ = 1,6 L.</p>
+<div class="formula-display">V₃/T₃ = V₄/T₄<br>4,0/400 = 1,6/T₄<br>T₄ = 1,6·400/4,0 = <b>160 K</b>; P₄ = 1,0 atm</div>
+
+<h4>Solução · d) Diagrama P × V</h4>
+
+<div class="diagram">
+<svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" style="font-family:monospace;font-size:11px">
+  <line x1="60" y1="20" x2="60" y2="240" stroke="#243447" stroke-width="1.5"/>
+  <line x1="60" y1="240" x2="400" y2="240" stroke="#243447" stroke-width="1.5"/>
+  <text x="20" y="30" fill="#243447">P (atm)</text>
+  <text x="375" y="260" fill="#243447">V (L)</text>
+  <text x="35" y="180" fill="#7a1f1f">1</text>
+  <text x="35" y="120" fill="#7a1f1f">2</text>
+  <text x="35" y="60" fill="#7a1f1f">4</text>
+  <text x="100" y="260" fill="#243447">1,0</text>
+  <text x="170" y="260" fill="#243447">1,6</text>
+  <text x="320" y="260" fill="#243447">4,0</text>
+  <line x1="100" y1="240" x2="100" y2="60" stroke="#b08300" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <line x1="170" y1="240" x2="170" y2="180" stroke="#b08300" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <line x1="320" y1="240" x2="320" y2="180" stroke="#b08300" stroke-width="0.5" stroke-dasharray="2,2"/>
+  <!-- 1 → 2: isométrica V=1 -->
+  <line x1="100" y1="120" x2="100" y2="60" stroke="#7a1f1f" stroke-width="3"/>
+  <!-- 2 → 3: isotérmica hyperbole approx -->
+  <path d="M 100 60 Q 200 90 320 180" stroke="#0f5f63" stroke-width="3" fill="none"/>
+  <!-- 3 → 4: isobárica -->
+  <line x1="320" y1="180" x2="170" y2="180" stroke="#b08300" stroke-width="3"/>
+  <!-- pontos -->
+  <circle cx="100" cy="120" r="4" fill="#7a1f1f"/>
+  <circle cx="100" cy="60" r="4" fill="#7a1f1f"/>
+  <circle cx="320" cy="180" r="4" fill="#7a1f1f"/>
+  <circle cx="170" cy="180" r="4" fill="#7a1f1f"/>
+  <text x="80" y="135" fill="#7a1f1f" font-weight="bold">1</text>
+  <text x="80" y="55" fill="#7a1f1f" font-weight="bold">2</text>
+  <text x="328" y="178" fill="#7a1f1f" font-weight="bold">3</text>
+  <text x="155" y="173" fill="#7a1f1f" font-weight="bold">4</text>
+  <text x="105" y="95" fill="#7a1f1f" font-size="9">isométrica</text>
+  <text x="200" y="115" fill="#0f5f63" font-size="9">isotérmica</text>
+  <text x="220" y="195" fill="#b08300" font-size="9">isobárica</text>
+</svg>
+<div class="diagram-cap">1→2: linha vertical (V constante). 2→3: hipérbole (T constante). 3→4: linha horizontal (P constante).</div>
+</div>
+
+<div class="ex-answer">a) T₂ = 400 K; b) V₃ = 4,0 L; c) T₄ = 160 K. Gráfico: subida vertical, hipérbole descendente, retorno horizontal.</div>
+</div>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="pegadinhas">
+<div class="wrap">
+<span class="section-marker">Capítulo 11 · Conhecimento de elite</span>
+<h2>Pegadinhas que separam aluno bom de aluno aprovado</h2>
+
+<p>Estas armadilhas se repetem em Fuvest, Unicamp, ITA, IME e Enem. Conhecer cada uma vale facilmente uns 2 ou 3 acertos por prova.</p>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 01 · "altura" não é "comprimento"</span>
+<p>Na Lei de Stevin, o que importa é a <strong>altura vertical</strong>, não o comprimento da coluna ao longo do tubo. Em tubos inclinados, use h = L·cos α. <em>Apareceu no exercício 12 da Lista 04.</em></p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 02 · pressão absoluta × hidrostática</span>
+<p>"Pressão" sozinha = pressão absoluta = p<sub>atm</sub> + μgh. "Pressão hidrostática" ou "pressão exercida pelo líquido" = só μgh. Leia o enunciado com atenção.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 03 · vasos comunicantes ≠ vasos iguais</span>
+<p>Em vasos comunicantes com líquidos imiscíveis, as <strong>superfícies livres</strong> NÃO ficam no mesmo nível. Quem fica no mesmo nível é o ponto da interface (porque ali, dentro do líquido mais denso, as pressões nos dois ramos têm que se igualar). Tem aluno que aplica a regra do mesmo nível para superfícies livres de líquidos diferentes — está errado.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 04 · prensa hidráulica e conservação de energia</span>
+<p>A prensa multiplica força, mas <strong>não cria energia</strong>. F<sub>A</sub>·d<sub>A</sub> = F<sub>B</sub>·d<sub>B</sub>. Pra levantar um carro com pouca força, você precisa baixar o êmbolo pequeno muito mais. Questões pedindo "o trabalho feito pela prensa" ou "deslocamentos" exigem essa relação.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 05 · seringa vs prensa</span>
+<p>A seringa é o inverso da prensa: força aplicada na área grande, líquido sai pela área pequena com força <em>menor</em> (mas com pressão alta). Não confunda os dois. Cuidado especialmente com o exercício 02 da Lista 05.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 06 · TEMPERATURA SEMPRE EM KELVIN</span>
+<p>Quase metade dos erros em gases vem disso. Se na fórmula entra T, é T(K) = T(°C) + 273. Aplicar Boyle ou a Lei Geral com Celsius dá errado <em>e</em> dá resultado plausível (pior ainda — não tem como perceber). Marque com caneta vermelha em toda lista: <strong>converte T para K antes da conta</strong>.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 07 · "n constante" vs "n varia"</span>
+<p>Lei Geral (PV/T = const) só vale com a mesma quantidade de gás. Se o problema diz "deixa escapar 20%", "injeta gás", "uniu dois recipientes", então n muda → use Clapeyron explicitamente.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 08 · "comprime de 60%"</span>
+<p>"O volume foi reduzido em 60%" significa V<sub>final</sub> = 0,40·V<sub>inicial</sub> (sobrou 40%). "Aumentou em 60%" significa V<sub>final</sub> = 1,60·V<sub>inicial</sub>. Cuidado com o português.</p>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 09 · gráficos de transformações gasosas</span>
+<p>Conheça as formas:</p>
+<ul>
+  <li><strong>P × V isotérmica:</strong> hipérbole (NÃO é reta).</li>
+  <li><strong>V × T isobárica:</strong> reta pela origem (em kelvin).</li>
+  <li><strong>P × V isobárica:</strong> reta horizontal.</li>
+  <li><strong>P × V isocórica:</strong> reta vertical.</li>
+</ul>
+</div>
+
+<div class="box warn">
+<span class="box-label">Pegadinha 10 · densidade de gás varia muito</span>
+<p>Diferente dos líquidos, a densidade de um gás depende fortemente da pressão e da temperatura. A fórmula ρ = (P·M)/(R·T), derivada de Clapeyron, é o atalho para problemas que perguntam sobre densidade do ar em altitude ou temperatura diferente.</p>
+</div>
+
+<h3>O que mais cai em prova</h3>
+
+<table>
+  <thead><tr><th>Tópico</th><th>Frequência</th><th>Bancas que mais cobram</th></tr></thead>
+  <tbody>
+    <tr><td>Tubo em U com líquidos imiscíveis</td><td>Altíssima</td><td>Fuvest, Unesp, Unicamp, ITA</td></tr>
+    <tr><td>Manômetro / barômetro</td><td>Alta</td><td>Mack, FAAP, PUC, militares</td></tr>
+    <tr><td>Mergulhador / pressão na profundidade</td><td>Alta</td><td>Enem, Bahiana, Uerj</td></tr>
+    <tr><td>Prensa hidráulica e vantagem mecânica</td><td>Altíssima</td><td>Quase todas</td></tr>
+    <tr><td>Conservação do trabalho em prensa</td><td>Média-alta</td><td>Fuvest, ITA, IME</td></tr>
+    <tr><td>Equação geral PV/T</td><td>Altíssima</td><td>Enem, Fuvest, Unesp</td></tr>
+    <tr><td>Clapeyron com gás escapando</td><td>Média</td><td>Vestibulares mais difíceis</td></tr>
+    <tr><td>Gráficos de transformações gasosas</td><td>Alta</td><td>Praticamente todas</td></tr>
+  </tbody>
+</table>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="videos">
+<div class="wrap">
+<span class="section-marker">Vídeos completos no YouTube</span>
+<h2>Aulas de professores conhecidos pelo vestibulando</h2>
+
+<p>Selecionei vídeos completos, verificados, de professores tradicionais entre vestibulandos brasileiros. Cliquem para abrir direto o vídeo recomendado.</p>
+
+<h3>Para Stevin e Hidrostática Geral</h3>
+
+<div class="videos">
+  <a class="video-card" href="https://www.youtube.com/watch?v=pQlCv40jTCc" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">HIDROSTÁTICA — MEGA AULA COMPLETA</div>
+      <div class="video-channel">Prof. Marcelo Boaro · cobre Stevin, Pascal e Arquimedes em uma única aula longa</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=Bfn2Bed6nxk" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">PRESSÃO HIDROSTÁTICA — TEOREMA DE STEVIN</div>
+      <div class="video-channel">Prof. Marcelo Boaro · Hidrostática Aula 2 — dedução completa da Lei de Stevin</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=EUEuBwxAFWE" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">DENSIDADE E PRESSÃO — HIDROSTÁTICA Aula 1</div>
+      <div class="video-channel">Prof. Marcelo Boaro · fundamentos antes de Stevin</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=fv9XsAm-rvA" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Hidrostática — Pressão Hidrostática (Lei de Stevin)</div>
+      <div class="video-channel">Me Salva! · explicação enxuta e direta</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=CrN3SYbZ4CE" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Vasos comunicantes e líquidos imiscíveis</div>
+      <div class="video-channel">Me Salva! · exatamente o tópico das questões 02, 06, 10 da Lista 04</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=cRrvn2tLbuY" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">EXERCÍCIOS de revisão · Densidade, Pressão e Stevin</div>
+      <div class="video-channel">Prof. Marcelo Boaro · Café com o Professor — questões resolvidas estilo vestibular</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+</div>
+
+<h3>Para Princípio de Pascal e Prensa Hidráulica</h3>
+
+<div class="videos">
+  <a class="video-card" href="https://www.youtube.com/watch?v=MgFKKbmkb3E" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">PRENSA HIDRÁULICA — TEOREMA DE PASCAL</div>
+      <div class="video-channel">Prof. Marcelo Boaro · Hidrostática Aula 3 — dedução completa da prensa</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=-8zLdgZwM8U" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Hidrostática — Princípio de Pascal (Aula 09)</div>
+      <div class="video-channel">Prof. Ivys Urquiza · passo a passo bem didático</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=S2fAQDdY270" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Princípio de Pascal — Exercícios resolvidos</div>
+      <div class="video-channel">Prof. Ivys Urquiza · complemento da aula teórica acima</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=JsoD399ypiE" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Prensa hidráulica — Física em Questões</div>
+      <div class="video-channel">Prof. Ivys Urquiza · questão detalhada estilo vestibular</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+</div>
+
+<h3>Para Gases Perfeitos e Transformações</h3>
+
+<div class="videos">
+  <a class="video-card" href="https://www.youtube.com/watch?v=XQ1EJDTNKpI" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">TRANSFORMAÇÕES GASOSAS E EQUAÇÃO GERAL DOS GASES</div>
+      <div class="video-channel">Prof. Marcelo Boaro · Termologia Aula 12 — aula completa</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=ncoBlPozSWE" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Estudo dos Gases · Clapeyron, Lei dos Gases Ideais e Transformações</div>
+      <div class="video-channel">Curso Enem Gratuito · Aula completa para Enem</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=RYLjk0ZWXUo" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">TRANSFORMAÇÕES GASOSAS — Lei Geral, Isobárica, Isotérmica e outras</div>
+      <div class="video-channel">Prof. Olivier Jr. · aula didática com todas as transformações</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+
+  <a class="video-card" href="https://www.youtube.com/watch?v=CLSiC92Ew04" target="_blank" rel="noopener">
+    <div class="video-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="video-info">
+      <div class="video-title">Transformações Gasosas · Isovolumétrica, Isobárica e Isotérmica</div>
+      <div class="video-channel">Aula didática para 2º ano EM — boa para revisar</div>
+    </div>
+    <div class="video-arrow">→</div>
+  </a>
+</div>
+
+</div>
+</section>
+
+<div class="divider">⁂ ⁂ ⁂</div>
+
+<section id="revisao">
+<div class="wrap">
+<span class="section-marker">Revisão final</span>
+<h2>Toda a aula em uma página</h2>
+
+<div class="box lead">
+<span class="box-label">As 10 fórmulas essenciais</span>
+<table style="margin:.5rem 0;box-shadow:none">
+  <thead><tr><th>#</th><th>Fórmula</th><th>Onde usar</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>μ = m/V</td><td>Densidade.</td></tr>
+    <tr><td>2</td><td>p = F/A</td><td>Definição de pressão.</td></tr>
+    <tr><td>3</td><td>p<sub>B</sub> = p<sub>A</sub> + μgh</td><td>Lei de Stevin.</td></tr>
+    <tr><td>4</td><td>p<sub>atm</sub> = μ<sub>Hg</sub>·g·H</td><td>Barômetro de Torricelli.</td></tr>
+    <tr><td>5</td><td>μ<sub>A</sub>h<sub>A</sub> = μ<sub>B</sub>h<sub>B</sub></td><td>Líquidos imiscíveis em U.</td></tr>
+    <tr><td>6</td><td>F<sub>A</sub>/S<sub>A</sub> = F<sub>B</sub>/S<sub>B</sub></td><td>Prensa hidráulica.</td></tr>
+    <tr><td>7</td><td>F<sub>A</sub>d<sub>A</sub> = F<sub>B</sub>d<sub>B</sub></td><td>Conservação do trabalho.</td></tr>
+    <tr><td>8</td><td>P₁V₁/T₁ = P₂V₂/T₂</td><td>Lei Geral dos gases (n constante).</td></tr>
+    <tr><td>9</td><td>PV = nRT</td><td>Clapeyron (n varia ou pede densidade).</td></tr>
+    <tr><td>10</td><td>ρ<sub>gás</sub> = PM/(RT)</td><td>Densidade do gás (derivado de Clapeyron).</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="box success">
+<span class="box-label">Checklist para resolver QUALQUER problema</span>
+<ol>
+  <li><strong>Desenhe o sistema</strong>, mesmo se já tiver figura. Marque pontos A, B, C e use cores para líquidos diferentes.</li>
+  <li><strong>Identifique pares de pontos no mesmo líquido na mesma altura.</strong> Esses pontos têm pressões iguais.</li>
+  <li><strong>Escreva a Lei de Stevin entre cada par.</strong></li>
+  <li><strong>Some forças e pressões com sinal correto.</strong> Subindo na coluna, pressão diminui; descendo, aumenta.</li>
+  <li><strong>Converta unidades.</strong> g/cm³ ↔ kg/m³ (fator 10³); cm ↔ m (fator 10⁻²); °C ↔ K (soma 273).</li>
+  <li><strong>Em prensa hidráulica:</strong> a força multiplica conforme a razão das áreas, mas o deslocamento divide na mesma razão.</li>
+  <li><strong>Em gases:</strong> ache o que é constante (T, P ou V) e aplique a lei certa. Se n varia, Clapeyron.</li>
+  <li><strong>Cheque resultado:</strong> faz sentido fisicamente? Pressão positiva? Coluna possível? Temperatura razoável?</li>
+</ol>
+</div>
+
+<h3>Os 5 conceitos que você precisa explicar de cor</h3>
+
+<ol>
+  <li><strong>Por que a pressão no fundo de uma piscina não depende do tamanho da piscina?</strong> Porque a Lei de Stevin depende só da altura da coluna, não do volume total. A pressão é a mesma na lâmina d'água de um lago raso de 10 km de diâmetro e em um tubo fininho com a mesma altura de água.</li>
+  <li><strong>Por que mercúrio no barômetro?</strong> Porque é o líquido mais denso que existe à temperatura ambiente. Com um líquido menos denso (água, por exemplo), a coluna teria que ser muito mais alta — 10,3 metros para suportar 1 atm.</li>
+  <li><strong>Por que a prensa hidráulica não viola a conservação de energia?</strong> Porque ela multiplica força <em>às custas</em> de deslocamento. F<sub>A</sub>·d<sub>A</sub> = F<sub>B</sub>·d<sub>B</sub>. Trabalho entra = trabalho sai.</li>
+  <li><strong>Por que a lata se amassa quando esfria?</strong> Porque o vapor d'água lá dentro condensa, n cai drasticamente, P cai, e a atmosfera externa empurra as paredes para dentro.</li>
+  <li><strong>Por que a temperatura tem que estar em kelvin?</strong> Porque a relação P-V-T dos gases ideais é linear em T <em>somente</em> se T for medida a partir do zero absoluto. Se você usar Celsius, o zero da escala é arbitrário (ponto de congelamento da água) e a proporcionalidade quebra.</li>
+</ol>
+
+<div class="box tip">
+<span class="box-label">Frase para gravar</span>
+<p style="font-family:var(--serif);font-style:italic;font-size:1.15rem;text-align:center;margin:1rem 0;color:var(--burgundy)">"Mesmo líquido, mesma altura → mesma pressão. Pressão se transmite integralmente. Gases obedecem PV/T = constante."</p>
+<p>Esses três tijolos resolvem 90% das questões.</p>
+</div>
+
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Hidrostática I · Aula completa</strong></p>
+    <p>Material baseado nas Listas 04, 05 e 06 do Professor Fábio Baldacci · Colégio Agostiniano Mendel</p>
+    <p style="margin-top:1rem;font-size:.8rem;opacity:.6">Recursos extras: vídeos de Marcelo Boaro, Me Salva!, Ivys Urquiza, Olivier Jr. e Curso Enem Gratuito</p>
+  </div>
+</footer>
+
+</body>
+</html>
